@@ -8,10 +8,12 @@ import { Reveal } from './MotionPrimitives';
 
 interface BusinessUnitsSectionProps {
   onExploreBusiness: (productCategory: ProductCategory, projectCategory: ProjectCategory) => void;
+  onOpenEnagicCatalog?: () => void;
 }
 
 export const BusinessUnitsSection: React.FC<BusinessUnitsSectionProps> = ({
   onExploreBusiness,
+  onOpenEnagicCatalog,
 }) => {
   const { mediaOverrides, setIsAdminModalOpen } = useAssets();
   const { lang, t } = useLanguage();
@@ -144,15 +146,23 @@ export const BusinessUnitsSection: React.FC<BusinessUnitsSectionProps> = ({
                     <div className="mt-6 pt-4 border-t border-[#071E43]/8">
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
+                          if (unit.id === 'enagic-distributor' && onOpenEnagicCatalog) {
+                            onOpenEnagicCatalog();
+                            return;
+                          }
                           onExploreBusiness(
                             unit.targetProductCategory,
                             unit.targetProjectCategory
-                          )
-                        }
+                          );
+                        }}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#0756A5] hover:text-[#071E43] transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <span>{t('Explore Business', 'Jelajahi Bisnis')}</span>
+                        <span>
+                          {unit.id === 'enagic-distributor' && onOpenEnagicCatalog
+                            ? t('View Enagic Catalog', 'Lihat Katalog Enagic')
+                            : t('Explore Business', 'Jelajahi Bisnis')}
+                        </span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                       </button>
                     </div>

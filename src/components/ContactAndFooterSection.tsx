@@ -40,7 +40,13 @@ interface FormErrors {
   message?: string;
 }
 
-export const ContactAndFooterSection: React.FC = () => {
+interface ContactAndFooterSectionProps {
+  onOpenEnagicCatalog?: () => void;
+}
+
+export const ContactAndFooterSection: React.FC<ContactAndFooterSectionProps> = ({
+  onOpenEnagicCatalog,
+}) => {
   const { contactEndpoint, preselectedProductInquiry, setIsAdminModalOpen } = useAssets();
   const { lang, setLang, t } = useLanguage();
 
@@ -607,6 +613,7 @@ export const ContactAndFooterSection: React.FC = () => {
                   { en: 'About Us', id: 'Tentang Kami', href: '#about' },
                   { en: 'Our Business', id: 'Bisnis Kami', href: '#business' },
                   { en: 'Project Portfolio', id: 'Portofolio Proyek', href: '#projects' },
+                  { en: 'Enagic Catalog', id: 'Katalog Enagic', href: '#/enagic-catalog' },
                   { en: 'Our Clients', id: 'Klien Kami', href: '#clients' },
                   { en: 'Global Partnership', id: 'Kemitraan Global', href: '#partnerships' },
                   { en: 'Company Legality', id: 'Legalitas Perusahaan', href: '#legality' },
@@ -616,6 +623,14 @@ export const ContactAndFooterSection: React.FC = () => {
                       href={link.href}
                       onClick={(e) => {
                         e.preventDefault();
+                        if (link.href === '#/enagic-catalog') {
+                          if (onOpenEnagicCatalog) {
+                            onOpenEnagicCatalog();
+                          } else {
+                            window.location.hash = link.href;
+                          }
+                          return;
+                        }
                         scrollToSection(link.href);
                       }}
                       className="hover:text-[#13B8C5] transition-colors"
@@ -635,9 +650,13 @@ export const ContactAndFooterSection: React.FC = () => {
                 {BUSINESS_UNITS.map((unit) => (
                   <li key={unit.id}>
                     <a
-                      href="#business"
+                      href={unit.id === 'enagic-distributor' ? '#/enagic-catalog' : '#business'}
                       onClick={(e) => {
                         e.preventDefault();
+                        if (unit.id === 'enagic-distributor' && onOpenEnagicCatalog) {
+                          onOpenEnagicCatalog();
+                          return;
+                        }
                         scrollToSection('#business');
                       }}
                       className="hover:text-[#13B8C5] transition-colors"

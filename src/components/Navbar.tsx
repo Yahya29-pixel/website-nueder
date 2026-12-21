@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { BrandLogo } from './BrandLogo';
+import { CATALOG_ITEMS, CatalogSlug } from './DivisionCatalogPage';
 
 interface NavLinkItem {
   labelEn: string;
@@ -23,11 +24,17 @@ const MORE_LINKS: NavLinkItem[] = [
   { labelEn: 'Company Legality', labelId: 'Legalitas Perusahaan', href: '#legality' },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenCatalog?: (slug: CatalogSlug) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCatalog }) => {
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [catalogOpen, setCatalogOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const catalogDropdownRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -41,7 +48,11 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (catalogDropdownRef.current && !catalogDropdownRef.current.contains(target)) {
+        setCatalogOpen(false);
+      }
+      if (dropdownRef.current && !dropdownRef.current.contains(target)) {
         setMoreOpen(false);
       }
     };
@@ -51,10 +62,22 @@ export const Navbar: React.FC = () => {
 
   const handleNavigate = (href: string) => {
     setMobileOpen(false);
+    setCatalogOpen(false);
     setMoreOpen(false);
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSelectCatalog = (slug: CatalogSlug, hash: string) => {
+    setMobileOpen(false);
+    setCatalogOpen(false);
+    setMoreOpen(false);
+    if (onOpenCatalog) {
+      onOpenCatalog(slug);
+    } else {
+      window.location.hash = hash;
     }
   };
 
@@ -103,11 +126,56 @@ export const Navbar: React.FC = () => {
             </a>
           ))}
 
-          {/* More Dropdown for Clients, Global Partnership, Documentation, Legality */}
+          {/* Catalog Dropdown */}
+          <div className="relative" ref={catalogDropdownRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setCatalogOpen((prev) => !prev);
+                setMoreOpen(false);
+              }}
+              aria-expanded={catalogOpen}
+              className={`inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
+                scrolled
+                  ? 'text-[#071E43]/80 hover:text-[#0756A5]'
+                  : 'text-white/85 hover:text-white'
+              }`}
+            >
+              <span>{t('Catalog', 'Katalog')}</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  catalogOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            {catalogOpen && (
+              <div className="absolute right-0 mt-3 w-72 rounded-lg border border-[#071E43]/10 bg-white py-2 shadow-lg">
+                {CATALOG_ITEMS.map((item) => (
+                  <a
+                    key={item.slug}
+                    href={item.hash}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleSelectCatalog(item.slug, item.hash);
+                    }}
+                    className="block px-4 py-2.5 text-sm font-medium text-[#071E43]/85 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors whitespace-nowrap"
+                  >
+                    {t(item.labelEn, item.labelId)}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* More Dropdown for Clients, Global Partnership, International Experience, Legality */}
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setMoreOpen((prev) => !prev)}
+              onClick={() => {
+                setMoreOpen((prev) => !prev);
+                setCatalogOpen(false);
+              }}
               aria-expanded={moreOpen}
               className={`inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
                 scrolled
@@ -254,8 +322,41 @@ export const Navbar: React.FC = () => {
             aria-label={t('Mobile Navigation', 'Navigasi Seluler')}
             className="mx-auto max-w-[1320px] px-4 py-4 grid grid-cols-1 gap-1"
           >
+            {PRIMARY_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate(item.href);
+                }}
+                className="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#071E43]/90 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors"
+              >
+                {t(item.labelEn, item.labelId)}
+              </a>
+            ))}
+
+            {/* Catalog sub-menu in mobile drawer */}
+            <div className="py-1 border-y border-[#071E43]/8 my-1">
+              <p className="px-3 pt-1.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[#0756A5]">
+                {t('Catalog', 'Katalog')}
+              </p>
+              {CATALOG_ITEMS.map((item) => (
+                <a
+                  key={item.slug}
+                  href={item.hash}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectCatalog(item.slug, item.hash);
+                  }}
+                  className="flex min-h-[40px] items-center rounded-md pl-6 pr-3 py-2 text-sm font-medium text-[#071E43]/85 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors"
+                >
+                  {t(item.labelEn, item.labelId)}
+                </a>
+              ))}
+            </div>
+
             {[
-              ...PRIMARY_LINKS,
               ...MORE_LINKS,
               { labelEn: 'Contact Us', labelId: 'Hubungi Kami', href: '#contact' },
             ].map((item) => (
