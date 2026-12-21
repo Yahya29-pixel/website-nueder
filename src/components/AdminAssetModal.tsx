@@ -253,7 +253,7 @@ export const AdminAssetModal: React.FC = () => {
 
               <div>
                 <h3 className="font-display text-sm font-bold text-[#071E43] mb-3">
-                  Client Organization Logos (26 Official Slots)
+                  Client Organization Logos (15 Official Slots)
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {CLIENTS.map((client) => {

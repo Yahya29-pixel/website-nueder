@@ -1,29 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { BrandLogo } from './BrandLogo';
 
 interface NavLinkItem {
-  label: string;
+  labelEn: string;
+  labelId: string;
   href: string;
 }
 
 const PRIMARY_LINKS: NavLinkItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Business', href: '#business' },
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Projects', href: '#projects' },
+  { labelEn: 'Home', labelId: 'Beranda', href: '#home' },
+  { labelEn: 'About Us', labelId: 'Tentang Kami', href: '#about' },
+  { labelEn: 'Our Business', labelId: 'Bisnis Kami', href: '#business' },
+  { labelEn: 'Projects', labelId: 'Proyek', href: '#projects' },
 ];
 
 const MORE_LINKS: NavLinkItem[] = [
-  { label: 'Our Clients', href: '#clients' },
-  { label: 'Global Partnership', href: '#partnerships' },
-  { label: 'International Experience', href: '#international' },
-  { label: 'Documentation', href: '#documentation' },
-  { label: 'Company Legality', href: '#legality' },
+  { labelEn: 'Our Clients', labelId: 'Klien Kami', href: '#clients' },
+  { labelEn: 'Global Partnership', labelId: 'Kemitraan Global', href: '#partnerships' },
+  { labelEn: 'International Experience', labelId: 'Pengalaman Internasional', href: '#international' },
+  { labelEn: 'Company Legality', labelId: 'Legalitas Perusahaan', href: '#legality' },
 ];
 
 export const Navbar: React.FC = () => {
+  const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -65,7 +66,7 @@ export const Navbar: React.FC = () => {
           : 'bg-[#071E43]/95 backdrop-blur-md border-b border-white/10'
       }`}
     >
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1320px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Title */}
         <a
           href="#home"
@@ -81,7 +82,7 @@ export const Navbar: React.FC = () => {
 
         {/* Zone 2: Primary Single-Line Navigation Links */}
         <nav
-          aria-label="Primary Navigation"
+          aria-label={t('Primary Navigation', 'Navigasi Utama')}
           className="hidden lg:flex items-center gap-6"
         >
           {PRIMARY_LINKS.map((item) => (
@@ -98,7 +99,7 @@ export const Navbar: React.FC = () => {
                   : 'text-white/85 hover:text-white after:bg-[#13B8C5]'
               }`}
             >
-              {item.label}
+              {t(item.labelEn, item.labelId)}
             </a>
           ))}
 
@@ -114,7 +115,7 @@ export const Navbar: React.FC = () => {
                   : 'text-white/85 hover:text-white'
               }`}
             >
-              <span>Credentials</span>
+              <span>{t('Credentials', 'Kredensial')}</span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   moreOpen ? 'rotate-180' : ''
@@ -134,7 +135,7 @@ export const Navbar: React.FC = () => {
                     }}
                     className="block px-4 py-2.5 text-sm font-medium text-[#071E43]/85 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors whitespace-nowrap"
                   >
-                    {link.label}
+                    {t(link.labelEn, link.labelId)}
                   </a>
                 ))}
               </div>
@@ -142,8 +143,79 @@ export const Navbar: React.FC = () => {
           </div>
         </nav>
 
-        {/* Zone 3: Single Primary Action CTA + Mobile Hamburger */}
+        {/* Zone 3: Language Switcher + Primary Action CTA + Mobile Hamburger */}
         <div className="flex items-center gap-3 shrink-0">
+          <div
+            role="group"
+            aria-label={t('Language selection', 'Pilihan bahasa')}
+            className={`inline-flex items-center rounded-md border p-0.5 text-xs font-semibold ${
+              scrolled
+                ? 'border-[#071E43]/15 bg-[#F3F7FB]'
+                : 'border-white/20 bg-white/5'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setLang('id')}
+              aria-pressed={lang === 'id'}
+              aria-label="Bahasa Indonesia"
+              title="Bahasa Indonesia"
+              className={`inline-flex items-center justify-center rounded px-2 py-1.5 transition-all cursor-pointer ${
+                lang === 'id'
+                  ? scrolled
+                    ? 'bg-[#071E43] opacity-100'
+                    : 'bg-[#13B8C5] opacity-100'
+                  : 'opacity-55 hover:opacity-100'
+              }`}
+            >
+              <svg
+                width="20"
+                height="14"
+                viewBox="0 0 60 42"
+                fill="none"
+                aria-hidden="true"
+                className="rounded-[2px] ring-1 ring-black/15 shrink-0"
+              >
+                <rect width="60" height="21" fill="#CE1126" />
+                <rect y="21" width="60" height="21" fill="#FFFFFF" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              aria-label="English"
+              title="English"
+              className={`inline-flex items-center justify-center rounded px-2 py-1.5 transition-all cursor-pointer ${
+                lang === 'en'
+                  ? scrolled
+                    ? 'bg-[#071E43] opacity-100'
+                    : 'bg-[#13B8C5] opacity-100'
+                  : 'opacity-55 hover:opacity-100'
+              }`}
+            >
+              <svg
+                width="20"
+                height="14"
+                viewBox="0 0 60 42"
+                fill="none"
+                aria-hidden="true"
+                className="rounded-[2px] ring-1 ring-black/15 shrink-0"
+              >
+                <clipPath id="nueder-uk-clip">
+                  <rect width="60" height="42" />
+                </clipPath>
+                <g clipPath="url(#nueder-uk-clip)">
+                  <rect width="60" height="42" fill="#012169" />
+                  <path d="M0 0L60 42M60 0L0 42" stroke="#FFFFFF" strokeWidth="8.5" />
+                  <path d="M0 0L60 42M60 0L0 42" stroke="#C8102E" strokeWidth="4.2" />
+                  <path d="M30 0V42M0 21H60" stroke="#FFFFFF" strokeWidth="14" />
+                  <path d="M30 0V42M0 21H60" stroke="#C8102E" strokeWidth="8.4" />
+                </g>
+              </svg>
+            </button>
+          </div>
+
           <a
             href="#contact"
             onClick={(e) => {
@@ -156,13 +228,13 @@ export const Navbar: React.FC = () => {
                 : 'bg-[#13B8C5] text-[#071E43] hover:bg-white'
             }`}
           >
-            Contact Us
+            {t('Contact Us', 'Hubungi Kami')}
           </a>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? t('Close navigation menu', 'Tutup menu navigasi') : t('Open navigation menu', 'Buka menu navigasi')}
             aria-expanded={mobileOpen}
             className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-md transition-colors cursor-pointer ${
               scrolled
@@ -179,24 +251,26 @@ export const Navbar: React.FC = () => {
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#071E43]/10 bg-white text-[#071E43]">
           <nav
-            aria-label="Mobile Navigation"
+            aria-label={t('Mobile Navigation', 'Navigasi Seluler')}
             className="mx-auto max-w-[1320px] px-4 py-4 grid grid-cols-1 gap-1"
           >
-            {[...PRIMARY_LINKS, ...MORE_LINKS, { label: 'Contact Us', href: '#contact' }].map(
-              (item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavigate(item.href);
-                  }}
-                  className="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#071E43]/90 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors"
-                >
-                  {item.label}
-                </a>
-              )
-            )}
+            {[
+              ...PRIMARY_LINKS,
+              ...MORE_LINKS,
+              { labelEn: 'Contact Us', labelId: 'Hubungi Kami', href: '#contact' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigate(item.href);
+                }}
+                className="flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium text-[#071E43]/90 hover:bg-[#F3F7FB] hover:text-[#0756A5] transition-colors"
+              >
+                {t(item.labelEn, item.labelId)}
+              </a>
+            ))}
           </nav>
         </div>
       )}

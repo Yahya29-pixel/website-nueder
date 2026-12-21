@@ -1,9 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { useAssets } from '../context/AssetContext';
+import { useLanguage } from '../context/LanguageContext';
 import { COMPANY_INFO, GENERATED_IMAGES } from '../data/nuederData';
 import { ImageReveal, Reveal } from './MotionPrimitives';
 
 export const AboutAndVisionSection: React.FC = () => {
+  const { mediaOverrides } = useAssets();
+  const { t } = useLanguage();
+  const officeBuildingSrc = mediaOverrides['office_building_photo'] || GENERATED_IMAGES.jakartaOffice;
+
   return (
     <>
       {/* SECTION D: ABOUT US */}
@@ -15,30 +21,44 @@ export const AboutAndVisionSection: React.FC = () => {
               <div>
                 <Reveal>
                   <p className="text-xs font-semibold tracking-widest uppercase text-[#0756A5]">
-                    About PT Nueder Indonesia
+                    {t('About PT Nueder Indonesia', 'Tentang PT Nueder Indonesia')}
                   </p>
                   <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#071E43] [text-wrap:balance]">
-                    Building Trust Through Engineering Excellence
+                    {t(
+                      'Building Trust Through Engineering Excellence',
+                      'Membangun Kepercayaan Melalui Keunggulan Rekayasa'
+                    )}
                   </h2>
                 </Reveal>
 
                 <Reveal delay={0.1}>
                   <div className="mt-6 space-y-4 text-[15px] sm:text-base text-[#071E43]/80 leading-relaxed">
                     <p>
-                      PT Nueder Indonesia was established on{' '}
-                      <strong className="font-semibold text-[#071E43]">January 28, 2005</strong> by
-                      three key personnel committed to addressing increasingly complex industrial
-                      and infrastructure demands across Indonesia.
+                      {t(
+                        'PT Nueder Indonesia was established in ',
+                        'PT Nueder Indonesia didirikan pada '
+                      )}
+                      <strong className="font-semibold text-[#071E43]">
+                        {t(COMPANY_INFO.established, COMPANY_INFO.establishedId)}
+                      </strong>
+                      {t(
+                        ' by three key personnel committed to addressing increasingly complex industrial and infrastructure demands across Indonesia.',
+                        ' oleh tiga personel utama untuk menjawab kebutuhan industri dan infrastruktur yang semakin kompleks di seluruh Indonesia.'
+                      )}
                     </p>
                     <p>
-                      Supported by a multidisciplinary engineering team, we integrate technical design,
-                      precise cost estimation, global procurement, installation, and project
-                      commissioning tailored to each client&apos;s operational specifications.
+                      {t(
+                        "Supported by a multidisciplinary engineering team, we integrate technical design, precise cost estimation, global procurement, installation, and project commissioning tailored to each client's operational specifications.",
+                        'Didukung oleh tim rekayasa multidisiplin, kami mengintegrasikan perancangan teknis, estimasi biaya yang akurat, pengadaan global, instalasi, serta komisioning proyek sesuai spesifikasi operasional setiap klien.'
+                      )}
                     </p>
                     <p>
-                      Through our <strong className="font-semibold text-[#071E43]">value engineering</strong>{' '}
-                      methodology, PT Nueder Indonesia bridges client objectives with international
-                      engineering standards, cost efficiency, and durable execution quality.
+                      {t('Through our ', 'Melalui pendekatan ')}
+                      <strong className="font-semibold text-[#071E43]">value engineering</strong>
+                      {t(
+                        ' methodology, PT Nueder Indonesia bridges client objectives with international engineering standards, cost efficiency, and durable execution quality.',
+                        ', PT Nueder Indonesia menjembatani kebutuhan pelanggan dengan standar teknis internasional, efisiensi biaya, dan kualitas hasil pekerjaan yang berkelanjutan.'
+                      )}
                     </p>
                   </div>
                 </Reveal>
@@ -49,26 +69,26 @@ export const AboutAndVisionSection: React.FC = () => {
                 <dl className="mt-10 border-t border-[#071E43]/12 divide-y divide-[#071E43]/12">
                   <div className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#0756A5]">
-                      Established
+                      {t('Established', 'Didirikan')}
                     </dt>
                     <dd className="sm:col-span-2 text-sm font-semibold text-[#071E43] font-mono tabular-nums">
-                      {COMPANY_INFO.established}
+                      {t(COMPANY_INFO.established, COMPANY_INFO.establishedId)}
                     </dd>
                   </div>
                   <div className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#0756A5]">
-                      Business Focus
+                      {t('Business Focus', 'Fokus Bisnis')}
                     </dt>
                     <dd className="sm:col-span-2 text-sm font-medium text-[#071E43]">
-                      {COMPANY_INFO.businessFocus}
+                      {t(COMPANY_INFO.businessFocus, COMPANY_INFO.businessFocusId)}
                     </dd>
                   </div>
                   <div className="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#0756A5]">
-                      Experience
+                      {t('Experience', 'Pengalaman')}
                     </dt>
                     <dd className="sm:col-span-2 text-sm font-medium text-[#071E43]">
-                      {COMPANY_INFO.experience}
+                      {t(COMPANY_INFO.experience, COMPANY_INFO.experienceId)}
                     </dd>
                   </div>
                 </dl>
@@ -80,14 +100,17 @@ export const AboutAndVisionSection: React.FC = () => {
               <ImageReveal className="h-full">
                 <div className="relative h-full min-h-[340px] lg:min-h-[480px] overflow-hidden rounded-lg border border-[#071E43]/10 bg-[#F3F7FB]">
                   <img
-                    src={GENERATED_IMAGES.jakartaOffice}
-                    alt="Modern corporate commercial architecture in Sudirman Central Business District, Jakarta"
+                    src={officeBuildingSrc}
+                    alt={t(
+                      'Wisma GKBI office tower in Sudirman Central Business District, Jakarta',
+                      'Gedung perkantoran Wisma GKBI di kawasan Sudirman, Jakarta'
+                    )}
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071E43]/90 via-[#071E43]/45 to-transparent p-6 sm:p-8">
                     <p className="text-xs font-medium tracking-wider uppercase text-[#13B8C5]">
-                      Jakarta Headquarters
+                      {t('Jakarta Headquarters', 'Kantor Pusat Jakarta')}
                     </p>
                     <p className="mt-1 text-sm sm:text-base font-medium text-white">
                       {COMPANY_INFO.office.building} · {COMPANY_INFO.office.street}
@@ -125,10 +148,10 @@ export const AboutAndVisionSection: React.FC = () => {
             <div className="lg:col-span-7 space-y-12">
               <Reveal>
                 <p className="text-xs font-semibold tracking-widest uppercase text-[#13B8C5]">
-                  Corporate Direction
+                  {t('Corporate Direction', 'Arah Korporasi')}
                 </p>
                 <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-                  Vision &amp; Mission
+                  {t('Vision & Mission', 'Visi & Misi')}
                 </h2>
               </Reveal>
 
@@ -140,10 +163,10 @@ export const AboutAndVisionSection: React.FC = () => {
                 className="border-t border-white/15 pt-8"
               >
                 <h3 className="text-xs font-semibold tracking-widest uppercase text-[#13B8C5]">
-                  01. Vision
+                  {t('01. Vision', '01. Visi')}
                 </h3>
                 <p className="mt-4 font-display text-2xl sm:text-3xl font-semibold leading-snug text-white [text-wrap:balance]">
-                  &ldquo;{COMPANY_INFO.vision}&rdquo;
+                  &ldquo;{t(COMPANY_INFO.vision, COMPANY_INFO.visionId)}&rdquo;
                 </p>
               </motion.div>
 
@@ -155,10 +178,10 @@ export const AboutAndVisionSection: React.FC = () => {
                 className="border-t border-white/15 pt-8"
               >
                 <h3 className="text-xs font-semibold tracking-widest uppercase text-[#13B8C5]">
-                  02. Mission
+                  {t('02. Mission', '02. Misi')}
                 </h3>
                 <p className="mt-4 text-base sm:text-lg leading-relaxed text-white/85">
-                  {COMPANY_INFO.mission}
+                  {t(COMPANY_INFO.mission, COMPANY_INFO.missionId)}
                 </p>
               </motion.div>
             </div>
@@ -168,25 +191,28 @@ export const AboutAndVisionSection: React.FC = () => {
               <Reveal delay={0.22}>
                 <div className="rounded-lg border border-white/15 bg-white/[0.04] p-7 sm:p-9">
                   <p className="text-xs font-semibold tracking-widest uppercase text-[#13B8C5]">
-                    Scope of Operations
+                    {t('Scope of Operations', 'Cakupan Operasi')}
                   </p>
                   <h3 className="mt-2 font-display text-xl font-bold text-white">
-                    Multi-Sector Industry Coverage
+                    {t('Multi-Sector Industry Coverage', 'Cakupan Industri Multi-Sektor')}
                   </h3>
                   <p className="mt-2 text-sm text-white/70">
-                    Delivering EPC, technology supply, and managed services across critical infrastructure sectors:
+                    {t(
+                      'Delivering EPC, technology supply, and managed services across critical infrastructure sectors:',
+                      'Menghadirkan layanan EPC, pasokan teknologi, dan layanan terkelola di sektor infrastruktur utama:'
+                    )}
                   </p>
 
                   <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-t border-white/10 pt-6">
                     {COMPANY_INFO.industryCoverage.map((sector, idx) => (
                       <li
-                        key={sector}
+                        key={sector.en}
                         className="flex items-baseline gap-2.5 text-sm text-white/90"
                       >
                         <span className="font-mono text-xs text-[#13B8C5] tabular-nums">
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
-                        <span>{sector}</span>
+                        <span>{t(sector.en, sector.id)}</span>
                       </li>
                     ))}
                   </ul>

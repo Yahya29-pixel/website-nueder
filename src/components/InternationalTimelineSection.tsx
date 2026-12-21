@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Globe, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { INTERNATIONAL_TIMELINE } from '../data/nuederData';
 import { Reveal } from './MotionPrimitives';
 
 export const InternationalTimelineSection: React.FC = () => {
+  const { t } = useLanguage();
   const [activeId, setActiveId] = useState<string>(INTERNATIONAL_TIMELINE[0].id);
   const activeEvent =
     INTERNATIONAL_TIMELINE.find((e) => e.id === activeId) || INTERNATIONAL_TIMELINE[0];
@@ -18,17 +20,22 @@ export const InternationalTimelineSection: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
           <Reveal>
             <p className="text-xs font-semibold tracking-widest uppercase text-[#13B8C5]">
-              International Experience
+              {t('International Experience', 'Pengalaman Internasional')}
             </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white [text-wrap:balance]">
-              Cross-Border Technical &amp; Factory Engagement
+              {t(
+                'Cross-Border Technical & Factory Engagement',
+                'Keterlibatan Teknis & Kunjungan Pabrik Lintas Negara'
+              )}
             </h2>
           </Reveal>
 
           <Reveal delay={0.1}>
             <p className="max-w-md text-sm text-white/75 leading-relaxed">
-              Ongoing international training, factory quality audits, and technical conferences with
-              global OEM principals across Asia-Pacific.
+              {t(
+                'Ongoing international training, factory quality audits, and technical conferences with global OEM principals across Asia-Pacific.',
+                'Pelatihan internasional berkelanjutan, audit mutu pabrik, serta konferensi teknis bersama prinsipal OEM global di kawasan Asia-Pasifik.'
+              )}
             </p>
           </Reveal>
         </div>
@@ -41,19 +48,20 @@ export const InternationalTimelineSection: React.FC = () => {
                 <div className="flex items-center justify-between text-xs font-mono text-[#13B8C5] mb-4">
                   <span className="inline-flex items-center gap-2">
                     <Globe className="h-4 w-4" />
-                    <span>ASIA-PACIFIC &amp; GLOBAL NETWORK</span>
+                    <span>{t('ASIA-PACIFIC & GLOBAL NETWORK', 'JARINGAN ASIA-PASIFIK & GLOBAL')}</span>
                   </span>
-                  <span>JAKARTA HQ HUB</span>
+                  <span>{t('JAKARTA HQ HUB', 'PUSAT JAKARTA')}</span>
                 </div>
 
-                {/* Stylized Vector Coordinate Map */}
                 <div className="relative aspect-[16/10] w-full rounded border border-white/10 bg-[#051633] overflow-hidden">
                   <svg
                     viewBox="0 0 100 65"
                     className="h-full w-full"
-                    aria-label="Interactive regional map of PT Nueder Indonesia international activities"
+                    aria-label={t(
+                      'Interactive regional map of PT Nueder Indonesia international activities',
+                      'Peta regional interaktif aktivitas internasional PT Nueder Indonesia'
+                    )}
                   >
-                    {/* Latitude / Longitude Graticule */}
                     <g stroke="#ffffff" strokeOpacity="0.06" strokeWidth="0.25">
                       <line x1="0" y1="16" x2="100" y2="16" />
                       <line x1="0" y1="32" x2="100" y2="32" />
@@ -63,21 +71,14 @@ export const InternationalTimelineSection: React.FC = () => {
                       <line x1="75" y1="0" x2="75" y2="65" />
                     </g>
 
-                    {/* Abstract Continents Silhouette (Eurasia / South Asia / East Asia / Maritime SE Asia) */}
                     <g fill="#087FC0" fillOpacity="0.22" stroke="#13B8C5" strokeOpacity="0.35" strokeWidth="0.3">
-                      {/* Europe / Eurasia West */}
                       <path d="M12,18 L28,12 L42,15 L45,28 L30,30 L18,26 Z" />
-                      {/* South Asia (India) */}
                       <path d="M48,28 L64,26 L68,42 L61,51 L55,42 Z" />
-                      {/* East Asia (China) */}
                       <path d="M64,18 L86,16 L90,34 L76,42 L65,36 Z" />
-                      {/* Mainland SE Asia */}
                       <path d="M66,37 L77,40 L76,53 L69,55 L66,46 Z" />
-                      {/* Indonesia Archipelago */}
                       <path d="M66,57 L74,56 L84,59 L88,62 L73,62 L66,60 Z" />
                     </g>
 
-                    {/* Jakarta HQ Anchor */}
                     <g>
                       <circle cx="71" cy="60" r="1.5" fill="#FFFFFF" />
                       <text x="73.2" y="61" fill="#FFFFFF" fontSize="2.4" fontFamily="Manrope, sans-serif">
@@ -85,7 +86,6 @@ export const InternationalTimelineSection: React.FC = () => {
                       </text>
                     </g>
 
-                    {/* Connection Arcs from Jakarta to Active Event */}
                     {INTERNATIONAL_TIMELINE.map((ev) => {
                       const isSelected = ev.id === activeEvent.id;
                       return (
@@ -115,7 +115,6 @@ export const InternationalTimelineSection: React.FC = () => {
                   </svg>
                 </div>
 
-                {/* Selected Milestone Summary */}
                 <motion.div
                   key={activeEvent.id}
                   initial={{ opacity: 0, y: 8 }}
@@ -124,7 +123,7 @@ export const InternationalTimelineSection: React.FC = () => {
                   className="mt-6 border-t border-white/10 pt-5"
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#13B8C5]">
-                    <span>{activeEvent.year}</span>
+                    <span>{t(activeEvent.year, activeEvent.yearId || activeEvent.year)}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeEvent.partner}</span>
                     <span aria-hidden="true">·</span>
@@ -134,10 +133,10 @@ export const InternationalTimelineSection: React.FC = () => {
                     </span>
                   </div>
                   <h3 className="mt-2 font-display text-xl font-bold text-white">
-                    {activeEvent.title}
+                    {t(activeEvent.title, activeEvent.titleId)}
                   </h3>
                   <p className="mt-2 text-sm text-white/80 leading-relaxed">
-                    {activeEvent.description}
+                    {t(activeEvent.description, activeEvent.descriptionId)}
                   </p>
                 </motion.div>
               </div>
@@ -161,15 +160,15 @@ export const InternationalTimelineSection: React.FC = () => {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-[#13B8C5] tabular-nums">
-                        {ev.year} · {ev.partner}
+                        {t(ev.year, ev.yearId || ev.year)} · {ev.partner}
                       </span>
                       <span className="text-xs text-white/65">{ev.location}</span>
                     </div>
                     <h3 className="mt-1.5 font-display text-base sm:text-lg font-bold text-white">
-                      {ev.title}
+                      {t(ev.title, ev.titleId)}
                     </h3>
                     <p className="mt-1.5 text-xs sm:text-sm text-white/70 leading-relaxed">
-                      {ev.description}
+                      {t(ev.description, ev.descriptionId)}
                     </p>
                   </button>
                 </Reveal>
