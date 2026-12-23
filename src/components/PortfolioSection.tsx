@@ -1,9 +1,50 @@
 import React, { useState } from 'react';
-import { Expand, MapPin, Plus, Upload, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  ExternalLink,
+  Images,
+  MapPin,
+  MessageCircle,
+  Play,
+  Plus,
+  Upload,
+  X,
+} from 'lucide-react';
 import { useAssets } from '../context/AssetContext';
 import { useLanguage } from '../context/LanguageContext';
+import { COMPANY_INFO } from '../data/nuederData';
 import { ProjectCategory, ProjectItem } from '../types/nueder';
 import { Reveal } from './MotionPrimitives';
+
+interface FeaturedVideo {
+  id: string;
+  aspect: 'portrait' | 'landscape';
+  eyebrowEn: string;
+  eyebrowId: string;
+  title: string;
+  descEn: string;
+  descId: string;
+  youtubeUrl: string;
+  embedUrl: string;
+}
+
+const FEATURED_VIDEOS: FeaturedVideo[] = [
+  {
+    id: 'csr-idsurvey-inews',
+    aspect: 'landscape',
+    eyebrowEn: 'Media Coverage · INews TV',
+    eyebrowId: 'Liputan Media · INews TV',
+    title: 'Program CSR Fasilitas Air Sehat & Bersih Nueder x ID Survey INews TV',
+    descEn:
+      'INews TV coverage highlighting the Corporate Social Responsibility (CSR) healthy and clean drinking water facility program delivered by PT Nueder Indonesia in partnership with IDSurvey.',
+    descId:
+      'Liputan INews TV mengenai program Corporate Social Responsibility (CSR) pengadaan fasilitas air minum sehat dan bersih hasil kolaborasi PT Nueder Indonesia bersama IDSurvey.',
+    youtubeUrl: 'https://youtu.be/6xjbb9G2CTA?si=8x-wBXYdwpqNre2s',
+    embedUrl: 'https://www.youtube.com/embed/6xjbb9G2CTA?rel=0',
+  },
+];
 
 interface PortfolioSectionProps {
   activeCategory: ProjectCategory;
@@ -34,6 +75,18 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const { projects, mediaOverrides, setIsAdminModalOpen } = useAssets();
   const { t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const openProject = (proj: ProjectItem) => {
+    setActiveSlide(0);
+    setSelectedProject(proj);
+  };
+
+  const getProjectGallery = (proj: ProjectItem): string[] => {
+    if (proj.gallery && proj.gallery.length > 0) return proj.gallery;
+    const single = proj.customImage || mediaOverrides[proj.imageAssetKey];
+    return single ? [single] : [];
+  };
 
   const filteredProjects =
     activeCategory === 'All'
@@ -134,11 +187,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             return (
               <Reveal key={project.id} delay={(idx % 6) * 0.04}>
                 <article
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => openProject(project)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setSelectedProject(project);
+                      openProject(project);
                     }
                   }}
                   tabIndex={0}
@@ -186,6 +239,15 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                       </div>
                     )}
 
+                    {project.gallery && project.gallery.length > 1 && (
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-md bg-[#071E43]/85 px-2.5 py-1 text-[11px] font-semibold text-white">
+                        <Images className="h-3.5 w-3.5 text-[#13B8C5]" />
+                        <span>
+                          {project.gallery.length} {t('Photos', 'Foto')}
+                        </span>
+                      </span>
+                    )}
+
                     {projectImg && (
                       <span
                         aria-hidden="true"
@@ -231,90 +293,234 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             );
           })}
         </div>
+
+        {/* Featured Project Video Documentation */}
+        <div className="mt-12 lg:mt-16 space-y-8">
+          {FEATURED_VIDEOS.map((video, idx) => {
+            const isLandscape = video.aspect === 'landscape';
+
+            return (
+              <Reveal key={video.id} delay={idx * 0.08}>
+                <div className="overflow-hidden rounded-lg border border-[#071E43]/12 bg-[#F3F7FB]">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                    <div
+                      className={`${
+                        isLandscape
+                          ? 'lg:col-span-7 p-4 sm:p-6 lg:p-8'
+                          : 'lg:col-span-5 p-6 sm:p-8'
+                      } bg-[#071E43] flex items-center justify-center`}
+                    >
+                      <div
+                        className={`w-full ${
+                          isLandscape
+                            ? 'aspect-video'
+                            : 'max-w-[290px] aspect-[9/16]'
+                        } overflow-hidden rounded-lg border border-white/15 bg-black shadow-xl`}
+                      >
+                        <iframe
+                          src={video.embedUrl}
+                          title={video.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      </div>
+                    </div>
+
+                    <div
+                      className={`${
+                        isLandscape ? 'lg:col-span-5' : 'lg:col-span-7'
+                      } p-6 sm:p-10 lg:p-12 space-y-5`}
+                    >
+                      <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#0756A5]">
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        <span>{t(video.eyebrowEn, video.eyebrowId)}</span>
+                      </div>
+
+                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#071E43] leading-snug [text-wrap:balance]">
+                        {video.title}
+                      </h3>
+
+                      <p className="text-sm sm:text-base text-[#071E43]/75 leading-relaxed">
+                        {t(video.descEn, video.descId)}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <a
+                          href={video.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-md bg-[#071E43] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0756A5] transition-colors whitespace-nowrap"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          <span>{t('Watch on YouTube', 'Tonton di YouTube')}</span>
+                        </a>
+
+                        <a
+                          href={`${COMPANY_INFO.whatsapp.url}?text=${encodeURIComponent(
+                            t(
+                              `Hello PT Nueder Indonesia, I would like to inquire about: ${video.title}`,
+                              `Halo PT Nueder Indonesia, saya ingin berkonsultasi mengenai: ${video.title}`
+                            )
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>{t('Consult via WhatsApp', 'Konsultasi via WhatsApp')}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
 
       {/* Project Lightbox Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071E43]/80 backdrop-blur-xs p-4 sm:p-6"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-lg bg-white shadow-2xl border border-[#071E43]/15"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[#071E43]/10 px-6 py-4">
-              <div>
-                <p className="text-xs font-semibold text-[#0756A5]">
-                  {selectedProject.category} · {selectedProject.location}
-                </p>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#071E43]">
-                  {t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label={t('Close project lightbox', 'Tutup pratinjau proyek')}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#071E43]/70 hover:bg-[#F3F7FB] hover:text-[#071E43] transition-colors cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
+      {selectedProject && (() => {
+        const gallery = getProjectGallery(selectedProject);
+        const currentImg = gallery[activeSlide] || gallery[0];
+        const hasMultiple = gallery.length > 1;
 
-            <div className="aspect-[16/9] w-full bg-[#071E43]">
-              {resolveProjectImage(selectedProject) ? (
-                <img
-                  src={resolveProjectImage(selectedProject)}
-                  alt={t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-contain bg-[#071E43]"
-                />
-              ) : (
-                <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center text-white">
-                  <p className="font-display text-xl font-bold">
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#071E43]/80 backdrop-blur-xs p-4 sm:p-6"
+            onClick={() => setSelectedProject(null)}
+          >
+            <div
+              className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-lg bg-white shadow-2xl border border-[#071E43]/15"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between border-b border-[#071E43]/10 px-6 py-4">
+                <div>
+                  <p className="text-xs font-semibold text-[#0756A5]">
+                    {selectedProject.category} · {selectedProject.location}
+                  </p>
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-[#071E43]">
                     {t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
-                  </p>
-                  <p className="mt-2 text-sm text-white/75 max-w-md">
-                    {t(
-                      'Official site photography for this project can be attached via the Administrator Asset Manager.',
-                      'Foto dokumentasi resmi proyek ini dapat dilampirkan melalui Manajer Aset Administrator.'
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label={t('Close project lightbox', 'Tutup pratinjau proyek')}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#071E43]/70 hover:bg-[#F3F7FB] hover:text-[#071E43] transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+
+              <div className="relative aspect-[16/10] w-full bg-[#071E43]">
+                {currentImg ? (
+                  <>
+                    <img
+                      src={currentImg}
+                      alt={`${t(selectedProject.title, selectedProject.titleId || selectedProject.title)} (${activeSlide + 1}/${gallery.length})`}
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-contain bg-[#071E43]"
+                    />
+                    {hasMultiple && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)
+                          }
+                          aria-label={t('Previous photo', 'Foto sebelumnya')}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#071E43]/80 text-white hover:bg-[#0756A5] transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSlide((prev) => (prev + 1) % gallery.length)}
+                          aria-label={t('Next photo', 'Foto berikutnya')}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#071E43]/80 text-white hover:bg-[#0756A5] transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                        <span className="absolute bottom-3 right-3 rounded bg-[#071E43]/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-white tabular-nums">
+                          {activeSlide + 1} / {gallery.length}
+                        </span>
+                      </>
                     )}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedProject(null);
-                      setIsAdminModalOpen(true);
-                    }}
-                    className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#13B8C5] px-4 py-2.5 text-xs font-semibold text-[#071E43] hover:bg-white transition-colors cursor-pointer"
-                  >
-                    <Upload className="h-4 w-4" />
-                    <span>{t('Upload Project Photo', 'Unggah Foto Proyek')}</span>
-                  </button>
+                  </>
+                ) : (
+                  <div className="h-full w-full flex flex-col items-center justify-center p-8 text-center text-white">
+                    <p className="font-display text-xl font-bold">
+                      {t(selectedProject.title, selectedProject.titleId || selectedProject.title)}
+                    </p>
+                    <p className="mt-2 text-sm text-white/75 max-w-md">
+                      {t(
+                        'Official site photography for this project can be attached via the Administrator Asset Manager.',
+                        'Foto dokumentasi resmi proyek ini dapat dilampirkan melalui Manajer Aset Administrator.'
+                      )}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedProject(null);
+                        setIsAdminModalOpen(true);
+                      }}
+                      className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#13B8C5] px-4 py-2.5 text-xs font-semibold text-[#071E43] hover:bg-white transition-colors cursor-pointer"
+                    >
+                      <Upload className="h-4 w-4" />
+                      <span>{t('Upload Project Photo', 'Unggah Foto Proyek')}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {hasMultiple && (
+                <div className="grid grid-cols-4 gap-2 bg-[#F3F7FB] px-6 py-3 border-b border-[#071E43]/10">
+                  {gallery.map((thumb, i) => (
+                    <button
+                      key={thumb}
+                      type="button"
+                      onClick={() => setActiveSlide(i)}
+                      aria-label={`${t('View photo', 'Lihat foto')} ${i + 1}`}
+                      className={`aspect-[16/10] overflow-hidden rounded border-2 transition-all cursor-pointer ${
+                        i === activeSlide
+                          ? 'border-[#0756A5] opacity-100'
+                          : 'border-transparent opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={thumb}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </button>
+                  ))}
                 </div>
               )}
-            </div>
 
-            <div className="p-6 sm:p-7 space-y-3">
-              <p className="text-sm sm:text-base text-[#071E43]/85 leading-relaxed">
-                {t(
-                  selectedProject.description,
-                  selectedProject.descriptionId || selectedProject.description
-                )}
-              </p>
-              {selectedProject.scale && (
-                <p className="text-xs font-mono text-[#0756A5]">
-                  {t('Verified Scale', 'Skala Terverifikasi')}: {selectedProject.scale}
+              <div className="p-6 sm:p-7 space-y-3">
+                <p className="text-sm sm:text-base text-[#071E43]/85 leading-relaxed">
+                  {t(
+                    selectedProject.description,
+                    selectedProject.descriptionId || selectedProject.description
+                  )}
                 </p>
-              )}
+                {selectedProject.scale && (
+                  <p className="text-xs font-mono text-[#0756A5]">
+                    {t('Verified Scale', 'Skala Terverifikasi')}: {selectedProject.scale}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 };

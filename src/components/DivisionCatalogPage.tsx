@@ -2,7 +2,9 @@ import React, { useEffect } from 'react';
 import {
   ArrowLeft,
   Check,
+  ExternalLink,
   MessageCircle,
+  Play,
   ShieldCheck,
 } from 'lucide-react';
 import { useAssets } from '../context/AssetContext';
@@ -21,7 +23,10 @@ export type CatalogSlug =
   | 'enagic'
   | 'vertical-transportation'
   | 'water-treatment'
-  | 'diesel-generator-set';
+  | 'diesel-generator-set'
+  | 'shipyard-door'
+  | 'delfar'
+  | 'genset-perkins-cummins';
 
 export const CATALOG_ITEMS: {
   slug: CatalogSlug;
@@ -52,6 +57,24 @@ export const CATALOG_ITEMS: {
     hash: '#/catalog/diesel-generator-set',
     labelEn: 'Diesel Generator Set',
     labelId: 'Diesel Generator Set',
+  },
+  {
+    slug: 'shipyard-door',
+    hash: '#/catalog/shipyard-door',
+    labelEn: 'Shipyard Door',
+    labelId: 'Shipyard Door',
+  },
+  {
+    slug: 'delfar',
+    hash: '#/catalog/delfar',
+    labelEn: 'Delfar',
+    labelId: 'Delfar',
+  },
+  {
+    slug: 'genset-perkins-cummins',
+    hash: '#/catalog/genset-perkins-cummins',
+    labelEn: 'Genset (Perkins/Cummins)',
+    labelId: 'Genset (Perkins/Cummins)',
   },
 ];
 
@@ -119,6 +142,48 @@ const DIVISION_CONFIGS: Record<Exclude<CatalogSlug, 'enagic'>, DivisionConfig> =
       },
     ],
   },
+  'shipyard-door': {
+    eyebrowEn: 'Industrial Door Catalog',
+    eyebrowId: 'Katalog Pintu Industri',
+    titleEn: 'Shipyard Door',
+    titleId: 'Shipyard Door',
+    descEn:
+      'Heavy-duty large-span shipyard and industrial doors engineered for maritime facilities, high wind loads, corrosion resistance, and motorized operation.',
+    descId:
+      'Pintu galangan kapal (shipyard door) dan pintu industri bentang lebar tugas berat untuk fasilitas maritim, tahan beban angin tinggi, antikarat, dan pengoperasian bermotor.',
+    heroImage: verticalTransportImg,
+    partners: [],
+  },
+  delfar: {
+    eyebrowEn: 'Partner Product Catalog',
+    eyebrowId: 'Katalog Produk Mitra',
+    titleEn: 'Delfar',
+    titleId: 'Delfar',
+    descEn:
+      'Official Delfar Elevator passenger lifts, freight elevators, and escalator systems distributed, installed, and maintained by PT Nueder Indonesia.',
+    descId:
+      'Elevator penumpang, lift barang, dan sistem eskalator resmi Delfar Elevator yang didistribusikan, dipasang, dan dirawat oleh PT Nueder Indonesia.',
+    heroImage: verticalTransportImg,
+    partners: [
+      { name: 'Delfar Elevator', logo: '/assets/aistudio/image_5245e9d4.png' },
+    ],
+  },
+  'genset-perkins-cummins': {
+    eyebrowEn: 'Power Generation Catalog',
+    eyebrowId: 'Katalog Pembangkit Daya',
+    titleEn: 'Genset (Perkins/Cummins)',
+    titleId: 'Genset (Perkins/Cummins)',
+    descEn:
+      'Industrial diesel generator sets powered by Perkins and Cummins engines via our partner Shandong Huali Electromechanical Co., Ltd. (shanhuachina.cn).',
+    descId:
+      'Diesel generator set industri bermesin Perkins dan Cummins melalui mitra resmi kami Shandong Huali Electromechanical Co., Ltd. (shanhuachina.cn).',
+    partners: [
+      {
+        name: 'Shandong Huali Electromechanical Co., Ltd.',
+        logo: '/assets/aistudio/image_26b6ec96.png',
+      },
+    ],
+  },
 };
 
 export const DivisionCatalogPage: React.FC<DivisionCatalogPageProps> = ({
@@ -139,8 +204,13 @@ export const DivisionCatalogPage: React.FC<DivisionCatalogPageProps> = ({
     : [];
 
   const hualiPartner =
-    slug === 'diesel-generator-set'
+    slug === 'diesel-generator-set' || slug === 'genset-perkins-cummins'
       ? GLOBAL_PARTNERSHIPS.find((p) => p.id === 'shandong-huali')
+      : undefined;
+
+  const delfarPartner =
+    slug === 'delfar'
+      ? GLOBAL_PARTNERSHIPS.find((p) => p.id === 'delfar')
       : undefined;
 
   const buildWhatsAppHref = (itemName: string) => {
@@ -412,7 +482,226 @@ export const DivisionCatalogPage: React.FC<DivisionCatalogPageProps> = ({
             </div>
           )}
 
-          {slug === 'diesel-generator-set' && hualiPartner && (
+          {slug === 'water-treatment' && (
+            <Reveal delay={0.08}>
+              <div className="overflow-hidden rounded-lg border border-[#071E43]/12 bg-white">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-5 bg-[#071E43] p-6 sm:p-8 flex items-center justify-center">
+                    <div className="w-full max-w-[290px] aspect-[9/16] overflow-hidden rounded-lg border border-white/15 bg-black shadow-xl">
+                      <iframe
+                        src="https://www.youtube.com/embed/rK3yt1vLkts?rel=0"
+                        title="Pengadaan Fasilitas Air Minum Sehat & Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-5">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#0756A5]">
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      <span>
+                        {t('Featured Project Documentation', 'Dokumentasi Proyek Pilihan')}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#071E43] leading-snug [text-wrap:balance]">
+                      Pengadaan Fasilitas Air Minum Sehat &amp; Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia
+                    </h2>
+
+                    <p className="text-sm sm:text-base text-[#071E43]/75 leading-relaxed">
+                      {t(
+                        'Documentation of PT Nueder Indonesia’s healthy and clean drinking water facility procurement collaboration with state-owned enterprises Sucofindo, PT Biro Klasifikasi Indonesia (BKI), and Surveyor Indonesia.',
+                        'Dokumentasi kolaborasi pengadaan fasilitas air minum sehat dan bersih antara PT Nueder Indonesia bersama BUMN Sucofindo, PT Biro Klasifikasi Indonesia (BKI), dan Surveyor Indonesia.'
+                      )}
+                    </p>
+
+                    <div className="border-t border-[#071E43]/10 pt-5 space-y-4">
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#071E43]/55">
+                          {t('Pricing & Quotation', 'Harga & Penawaran')}
+                        </p>
+                        <p className="mt-1 font-display text-lg font-bold text-[#071E43]">
+                          {t(
+                            'Custom — Discuss via WhatsApp',
+                            'Diskusi harga langsung melalui WhatsApp'
+                          )}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href={`${COMPANY_INFO.whatsapp.url}?text=${encodeURIComponent(
+                            t(
+                              'Hello PT Nueder Indonesia, I would like to discuss pricing for: Pengadaan Fasilitas Air Minum Sehat & Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia',
+                              'Halo PT Nueder Indonesia, saya ingin berdiskusi mengenai harga untuk: Pengadaan Fasilitas Air Minum Sehat & Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia'
+                            )
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>
+                            {t('Discuss Price via WhatsApp', 'Diskusi Harga via WhatsApp')}
+                          </span>
+                        </a>
+
+                        <a
+                          href="https://youtube.com/shorts/rK3yt1vLkts?si=CbcQww_xGzqKp3KU"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-md bg-[#071E43] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0756A5] transition-colors whitespace-nowrap"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          <span>{t('Watch on YouTube', 'Tonton di YouTube')}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )}
+
+          {slug === 'shipyard-door' && (
+            <Reveal>
+              <div className="overflow-hidden rounded-lg border border-[#071E43]/12 bg-white">
+                <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-7 bg-[#071E43] p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+                    <div className="w-full aspect-video overflow-hidden rounded-lg border border-white/15 bg-black shadow-xl">
+                      <iframe
+                        src="https://www.youtube.com/embed/3LBVWkaeajE?rel=0"
+                        title="Shipyard Door — PT Nueder Indonesia"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="h-full w-full border-0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 p-6 sm:p-10 space-y-5">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-[#0756A5]">
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      <span>{t('Product Video Reference', 'Referensi Video Produk')}</span>
+                    </div>
+
+                    <h2 className="font-display text-2xl font-bold text-[#071E43]">
+                      Shipyard Door
+                    </h2>
+
+                    <p className="text-sm text-[#071E43]/75 leading-relaxed">
+                      {t(
+                        'Watch the Shipyard Door demonstration and contact our engineering team for custom span dimensions, structural specs, and project pricing.',
+                        'Saksikan demonstrasi Shipyard Door dan hubungi tim rekayasa kami untuk ukuran bentang khusus, spesifikasi struktur, dan penawaran harga proyek.'
+                      )}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <a
+                        href="https://youtu.be/3LBVWkaeajE"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-md bg-[#071E43] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0756A5] transition-colors whitespace-nowrap"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        <span>{t('Open on YouTube', 'Buka di YouTube')}</span>
+                      </a>
+
+                      <a
+                        href={buildWhatsAppHref('Shipyard Door')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{t('Consult via WhatsApp', 'Konsultasi via WhatsApp')}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )}
+
+          {slug === 'delfar' && delfarPartner && (
+            <Reveal>
+              <div className="overflow-hidden rounded-lg border border-[#071E43]/12 bg-white">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="lg:col-span-4 bg-white border-b lg:border-b-0 lg:border-r border-[#071E43]/10 p-8 sm:p-10 flex flex-col items-center justify-center text-center gap-4">
+                    <img
+                      src="/assets/aistudio/image_5245e9d4.png"
+                      alt={delfarPartner.name}
+                      referrerPolicy="no-referrer"
+                      className="max-h-24 w-auto object-contain"
+                    />
+                    <div>
+                      <h2 className="font-display text-lg font-bold text-[#071E43]">
+                        {delfarPartner.name} Elevator
+                      </h2>
+                      <p className="mt-1 text-xs font-medium text-[#0756A5]">
+                        {t(delfarPartner.country, delfarPartner.countryId)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-between gap-6">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-widest text-[#0756A5]">
+                        {t(delfarPartner.focus, delfarPartner.focusId)}
+                      </p>
+                      <h3 className="mt-2 font-display text-2xl font-bold text-[#071E43]">
+                        {t('Delfar Elevator & Escalator Catalog', 'Katalog Elevator & Eskalator Delfar')}
+                      </h3>
+                      <p className="mt-3 text-sm sm:text-base text-[#071E43]/75 leading-relaxed">
+                        {t(delfarPartner.description, delfarPartner.descriptionId)}
+                      </p>
+                      <ul className="mt-6 space-y-2.5 border-t border-[#071E43]/10 pt-5">
+                        {(lang === 'id' ? delfarPartner.highlightsId : delfarPartner.highlights).map(
+                          (item) => (
+                            <li
+                              key={item}
+                              className="text-sm text-[#071E43]/85 flex items-start gap-2.5"
+                            >
+                              <Check className="h-4 w-4 text-[#0756A5] shrink-0 mt-0.5" />
+                              <span>{item}</span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+
+                    <div className="pt-5 border-t border-[#071E43]/10 flex flex-wrap items-center gap-3">
+                      <a
+                        href="https://www.instagram.com/p/B5UyDfAHE-R/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#071E43] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0756A5] transition-colors whitespace-nowrap"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        <span>{t('Open Delfar Catalog on Instagram', 'Buka Referensi Delfar di Instagram')}</span>
+                      </a>
+
+                      <a
+                        href={buildWhatsAppHref('Delfar Elevator')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>{t('Consult via WhatsApp', 'Konsultasi via WhatsApp')}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )}
+
+          {(slug === 'diesel-generator-set' || slug === 'genset-perkins-cummins') && hualiPartner && (
             <Reveal>
               <div className="overflow-hidden rounded-lg border border-[#071E43]/12 bg-white">
                 <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -436,13 +725,20 @@ export const DivisionCatalogPage: React.FC<DivisionCatalogPageProps> = ({
                   <div className="lg:col-span-8 p-6 sm:p-10 flex flex-col justify-between gap-6">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-widest text-[#0756A5]">
-                        {t(hualiPartner.focus, hualiPartner.focusId)}
+                        {slug === 'genset-perkins-cummins'
+                          ? 'Perkins / Cummins Engine Series'
+                          : t(hualiPartner.focus, hualiPartner.focusId)}
                       </p>
                       <h3 className="mt-2 font-display text-2xl font-bold text-[#071E43]">
-                        {t(
-                          'Industrial Diesel Generator Sets & Backup Power Systems',
-                          'Diesel Generator Set Industri & Sistem Daya Cadangan'
-                        )}
+                        {slug === 'genset-perkins-cummins'
+                          ? t(
+                              'Genset (Perkins / Cummins) Industrial Power Systems',
+                              'Genset (Perkins / Cummins) Sistem Daya Industri'
+                            )
+                          : t(
+                              'Industrial Diesel Generator Sets & Backup Power Systems',
+                              'Diesel Generator Set Industri & Sistem Daya Cadangan'
+                            )}
                       </h3>
                       <p className="mt-3 text-sm sm:text-base text-[#071E43]/75 leading-relaxed">
                         {t(hualiPartner.description, hualiPartner.descriptionId)}
@@ -470,15 +766,32 @@ export const DivisionCatalogPage: React.FC<DivisionCatalogPageProps> = ({
                           'Hubungi tim rekayasa kami untuk pemilihan kapasitas (kVA), lembar data teknis, dan penawaran resmi.'
                         )}
                       </p>
-                      <a
-                        href={buildWhatsAppHref('Diesel Generator Set (Shandong Huali)')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        <span>{t('Consult via WhatsApp', 'Konsultasi via WhatsApp')}</span>
-                      </a>
+                      <div className="flex flex-wrap items-center gap-3 shrink-0">
+                        {slug === 'genset-perkins-cummins' && (
+                          <a
+                            href="https://shanhuachina.cn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#071E43] px-5 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-[#0756A5] transition-colors whitespace-nowrap"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                            <span>{t('Visit shanhuachina.cn', 'Kunjungi shanhuachina.cn')}</span>
+                          </a>
+                        )}
+                        <a
+                          href={buildWhatsAppHref(
+                            slug === 'genset-perkins-cummins'
+                              ? 'Genset (Perkins/Cummins) — shanhuachina.cn'
+                              : 'Diesel Generator Set (Shandong Huali)'
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-xs sm:text-sm font-semibold text-[#052e16] hover:bg-[#1fb858] transition-colors whitespace-nowrap"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          <span>{t('Consult via WhatsApp', 'Konsultasi via WhatsApp')}</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>

@@ -89,6 +89,7 @@ export interface ProjectItem {
   descriptionId?: string;
   imageAssetKey: string;
   customImage?: string;
+  gallery?: string[];
   isUserAdded?: boolean;
 }
 

@@ -648,6 +648,95 @@ export const PROJECTS: ProjectItem[] = [
     imageAssetKey: 'project_district_8',
     customImage: '/assets/aistudio/image_9e6ab361.png',
   },
+  {
+    id: 'proj-lion-air-hangar-door',
+    title: 'Hangar Door 17m Height, Lion Air Batam',
+    titleId: 'Hangar Door Tinggi 17m, Lion Air Batam',
+    category: 'Vertical Transportation',
+    location: 'Batam, Kepulauan Riau',
+    description:
+      'Industrial wide-span aircraft hangar door engineering and site installation at Lion Air maintenance facility, Batam.',
+    descriptionId:
+      'Rekayasa dan instalasi pintu hanggar pesawat bentang lebar setinggi 17 meter di fasilitas perawatan Lion Air, Batam.',
+    scale: '17m Height',
+    imageAssetKey: 'project_lion_air_hangar_door',
+    customImage: '/assets/aistudio/image_940a6c45.png',
+  },
+  {
+    id: 'proj-factory-visit-china',
+    title: 'Factory visit to an elevator equipment supplier in China',
+    titleId: 'Kunjungan pabrik ke pemasok peralatan elevator di Tiongkok',
+    category: 'Vertical Transportation',
+    location: 'China',
+    description:
+      'Quality inspection and factory visit to an elevator equipment supplier facility, reviewing control panels, test tower, cabin interiors, and manufacturing lines.',
+    descriptionId:
+      'Kunjungan pabrik dan inspeksi kualitas ke fasilitas pemasok peralatan elevator di Tiongkok, meliputi peninjauan panel kontrol, menara uji, interior kabin, dan lini produksi.',
+    imageAssetKey: 'project_factory_visit_china',
+    customImage: '/assets/aistudio/image_1e7fb5b3.png',
+  },
+  {
+    id: 'proj-air-minum-bumn',
+    title:
+      'Pengadaan Fasilitas Air Minum Sehat & Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia',
+    titleId:
+      'Pengadaan Fasilitas Air Minum Sehat & Bersih PT Nueder x BUMN Sucofindo x BKI x Surveyor Indonesia',
+    category: 'Water & Wastewater Treatment',
+    location: 'SD Negeri Pamijahan 02, Bogor',
+    description:
+      'Procurement, installation, and handover of a healthy and clean drinking water facility in collaboration with BUMN IDSurvey (Sucofindo, PT Biro Klasifikasi Indonesia, and Surveyor Indonesia) at SD Negeri Pamijahan 02, Bogor.',
+    descriptionId:
+      'Pengadaan, instalasi, dan serah terima fasilitas air minum sehat dan layak minum hasil kolaborasi PT Nueder Indonesia bersama BUMN IDSurvey (Sucofindo, PT Biro Klasifikasi Indonesia, dan Surveyor Indonesia) di SD Negeri Pamijahan 02, Bogor.',
+    imageAssetKey: 'project_air_minum_bumn',
+    customImage: '/assets/aistudio/photo_2025-01-27_14-52-07_df18af06.jpg',
+    gallery: [
+      '/assets/aistudio/photo_2025-01-27_14-52-07_df18af06.jpg',
+      '/assets/aistudio/WhatsApp_Image_2024-01-11_at_19.23.21_690b8620.jpeg',
+      '/assets/aistudio/418948968_10220005506366631_4571754678027703319_n_369d036f.jpg',
+      '/assets/aistudio/WhatsApp_Image_2024-01-11_at_20.54.09__1__6a9d7585.jpeg',
+    ],
+  },
+  {
+    id: 'proj-halal-water-assessment',
+    title: 'Assessment Halal Water Technology',
+    titleId: 'Assessment Halal Water Technology',
+    category: 'Water & Wastewater Treatment',
+    location: 'Hijrah Water Sdn Bhd, Malaysia',
+    description:
+      'Technical assessment and site visit to evaluate halal-certified water filtration and treatment technology at Hijrah Water Sdn Bhd.',
+    descriptionId:
+      'Asesmen teknis dan kunjungan lapangan untuk mengevaluasi teknologi filtrasi serta pengolahan air bersertifikat halal di Hijrah Water Sdn Bhd.',
+    imageAssetKey: 'project_halal_water_assessment',
+    customImage: '/assets/aistudio/image_2b4c7d82.png',
+  },
+  {
+    id: 'proj-ybm-leveluk-super',
+    title: 'Pengadaan Water Ionizer Leveluk Super di Yayasan Baitul Maal Tangsel',
+    titleId: 'Pengadaan Water Ionizer Leveluk Super di Yayasan Baitul Maal Tangsel',
+    category: 'Water & Wastewater Treatment',
+    location: 'Tangerang Selatan, Banten',
+    description:
+      'Procurement, installation, and commissioning of an Enagic LeveLuk Super 501 water ionizer system at Yayasan Baitul Maal, Tangerang Selatan.',
+    descriptionId:
+      'Pengadaan, instalasi, dan komisioning unit mesin ionisasi air Enagic LeveLuk Super 501 di Yayasan Baitul Maal, Tangerang Selatan.',
+    scale: 'LeveLuk Super 501',
+    imageAssetKey: 'project_ybm_leveluk_super',
+    customImage: '/assets/aistudio/photo_2025-01-07_14-06-51_a5631b9a.jpg',
+  },
+  {
+    id: 'proj-rs-siti-hawa-leveluk-super',
+    title: 'Pengadaan Water Ionizer Leveluk Super di RS Siti Hawa Padang',
+    titleId: 'Pengadaan Water Ionizer Leveluk Super di RS Siti Hawa Padang',
+    category: 'Water & Wastewater Treatment',
+    location: 'Padang, Sumatera Barat',
+    description:
+      'Procurement, installation, and handover of an Enagic LeveLuk Super 501 water ionizer system at RS Siti Hawa, Padang.',
+    descriptionId:
+      'Pengadaan, instalasi, dan serah terima unit mesin ionisasi air Enagic LeveLuk Super 501 di RS Siti Hawa, Padang.',
+    scale: 'LeveLuk Super 501',
+    imageAssetKey: 'project_rs_siti_hawa_leveluk_super',
+    customImage: '/assets/aistudio/WhatsApp_Image_2022-06-06_at_1.11.26_PM_0b762b4c.jpeg',
+  },
 ];
 
 export const CLIENTS: ClientItem[] = [
